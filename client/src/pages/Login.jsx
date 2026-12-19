@@ -6,9 +6,11 @@ import AuthLayout, { authBtn, authErr, authInput } from './AuthLayout';
 
 const demoAccounts = [
   { label: 'Demo user', identifier: 'demo@sts.local', password: 'Demo@12345' },
-  ...(import.meta.env.DEV
-    ? [{ label: 'Administrator', identifier: 'admin@sts.local', password: 'Admin@12345' }]
-    : []),
+  {
+    label: 'Administrator',
+    identifier: 'admin@sts.local',
+    password: import.meta.env.DEV ? 'Admin@12345' : null,
+  },
 ];
 
 export default function Login() {
@@ -54,31 +56,35 @@ export default function Login() {
         </form>
         {demoAccounts.length > 0 && (
           <section aria-label="Demo account credentials" className="mt-8 rounded-xl border border-indigo-200 bg-white/70 p-4">
-            <h2 className="text-sm font-semibold text-slate-900">Demo account</h2>
+            <h2 className="text-sm font-semibold text-slate-900">Demo accounts</h2>
             <p className="mt-1 text-xs text-slate-600">
               {import.meta.env.DEV
-                ? 'Use a demo or administrator account to fill the sign-in form.'
-                : 'Use this demo account to try the application.'}
+                ? 'Use an account to fill the sign-in form.'
+                : 'Try the demo account. Administrator credentials are kept private.'}
             </p>
             <div className="mt-3 space-y-3">
               {demoAccounts.map((account) => (
                 <div key={account.identifier} className="rounded-lg bg-indigo-50/80 p-3">
                   <div className="flex items-center justify-between gap-3">
                     <p className="text-sm font-semibold text-slate-800">{account.label}</p>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setIdentifier(account.identifier);
-                        setPassword(account.password);
-                        setError('');
-                      }}
-                      className="shrink-0 rounded-md bg-indigo-600 px-2.5 py-1 text-xs font-medium text-white transition-colors hover:bg-indigo-500"
-                    >
-                      Use account
-                    </button>
+                    {account.password && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIdentifier(account.identifier);
+                          setPassword(account.password);
+                          setError('');
+                        }}
+                        className="shrink-0 rounded-md bg-indigo-600 px-2.5 py-1 text-xs font-medium text-white transition-colors hover:bg-indigo-500"
+                      >
+                        Use account
+                      </button>
+                    )}
                   </div>
                   <p className="mt-2 text-xs text-slate-700"><span className="font-medium">Login:</span> {account.identifier}</p>
-                  <p className="mt-1 text-xs text-slate-700"><span className="font-medium">Password:</span> {account.password}</p>
+                  <p className="mt-1 text-xs text-slate-700">
+                    <span className="font-medium">Password:</span> {account.password || 'Private — contact the administrator'}
+                  </p>
                 </div>
               ))}
             </div>
