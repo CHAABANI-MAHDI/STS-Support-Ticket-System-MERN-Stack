@@ -60,26 +60,24 @@ export default function Login() {
             <p className="mt-1 text-xs text-slate-600">
               {import.meta.env.DEV
                 ? 'Use an account to fill the sign-in form.'
-                : 'Try the demo account. Administrator credentials are kept private.'}
+                : 'Use an account to fill the sign-in form. The administrator password remains private.'}
             </p>
             <div className="mt-3 space-y-3">
               {demoAccounts.map((account) => (
                 <div key={account.identifier} className="rounded-lg bg-indigo-50/80 p-3">
                   <div className="flex items-center justify-between gap-3">
                     <p className="text-sm font-semibold text-slate-800">{account.label}</p>
-                    {account.password && (
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setIdentifier(account.identifier);
-                          setPassword(account.password);
-                          setError('');
-                        }}
-                        className="shrink-0 rounded-md bg-indigo-600 px-2.5 py-1 text-xs font-medium text-white transition-colors hover:bg-indigo-500"
-                      >
-                        Use account
-                      </button>
-                    )}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIdentifier(account.identifier);
+                        setPassword(account.password || '');
+                        setError('');
+                      }}
+                      className="shrink-0 rounded-md bg-indigo-600 px-2.5 py-1 text-xs font-medium text-white transition-colors hover:bg-indigo-500"
+                    >
+                      Use account
+                    </button>
                   </div>
                   <p className="mt-2 text-xs text-slate-700"><span className="font-medium">Login:</span> {account.identifier}</p>
                   <p className="mt-1 text-xs text-slate-700">
