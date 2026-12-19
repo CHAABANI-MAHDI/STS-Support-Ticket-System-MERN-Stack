@@ -1,0 +1,21 @@
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes: [mongo_data:/data/db]
+
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on: [mongo]
+    ports: ["5000:5000"]
+    environment:
+      MONGO_URI: mongodb://mongo:27017/sts-support-ticket-system
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in a .env file next to docker-compose.yml}
+      CLIENT_URL: ${CLIENT_URL:-http://localhost:5000}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}   # set to true when served over HTTPS
+    volumes: [uploads_data:/app/server/uploads]
+
+volumes:
+  mongo_data:
+  uploads_data:
