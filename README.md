@@ -1,5 +1,9 @@
 # STS · Support Ticket System (MERN)
+<div align="center">
+  <img src="./sts.png" alt="STS Support Ticket System" width="100%" />
+</div>
 
+# STS · Support Ticket System
 MongoDB · Express · React · Node — a full-stack rewrite of the Spring Boot + React project. It keeps the same
 features (landing page, sign-up/sign-in, role-based dashboard, ticket CRUD, conversations, notifications, profile)
 and adds the improvements listed below.
