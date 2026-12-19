@@ -4,12 +4,12 @@ import { Eye, EyeOff, Loader2 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import AuthLayout, { authBtn, authErr, authInput } from './AuthLayout';
 
-const demoAccounts = import.meta.env.DEV
-  ? [
-      { label: 'Administrator', identifier: 'admin@sts.local', password: 'Admin@12345' },
-      { label: 'Demo user', identifier: 'demo@sts.local', password: 'Demo@12345' },
-    ]
-  : [];
+const demoAccounts = [
+  { label: 'Demo user', identifier: 'demo@sts.local', password: 'Demo@12345' },
+  ...(import.meta.env.DEV
+    ? [{ label: 'Administrator', identifier: 'admin@sts.local', password: 'Admin@12345' }]
+    : []),
+];
 
 export default function Login() {
   const { login } = useAuth();
@@ -54,8 +54,12 @@ export default function Login() {
         </form>
         {demoAccounts.length > 0 && (
           <section aria-label="Demo account credentials" className="mt-8 rounded-xl border border-indigo-200 bg-white/70 p-4">
-            <h2 className="text-sm font-semibold text-slate-900">Demo accounts</h2>
-            <p className="mt-1 text-xs text-slate-600">Development only — use an account to fill the sign-in form.</p>
+            <h2 className="text-sm font-semibold text-slate-900">Demo account</h2>
+            <p className="mt-1 text-xs text-slate-600">
+              {import.meta.env.DEV
+                ? 'Use a demo or administrator account to fill the sign-in form.'
+                : 'Use this demo account to try the application.'}
+            </p>
             <div className="mt-3 space-y-3">
               {demoAccounts.map((account) => (
                 <div key={account.identifier} className="rounded-lg bg-indigo-50/80 p-3">
