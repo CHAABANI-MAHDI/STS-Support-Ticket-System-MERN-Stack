@@ -42,6 +42,12 @@ export default function Register() {
 
   return (
     <AuthLayout title="Sign up" footer={<>Already have an account?{' '}<Link to="/login" className="font-medium text-indigo-600 underline hover:text-indigo-400">Login</Link></>}>
+      <div className="mb-6 rounded-xl border border-indigo-200 bg-indigo-50/80 p-4 text-sm">
+        <p className="font-semibold text-slate-900">Want to try the demo first?</p>
+        <p className="mt-1 text-slate-700">
+          Go to <Link to="/login" className="font-medium text-indigo-700 underline hover:text-indigo-500">sign in</Link> and use your demo user or administrator credentials.
+        </p>
+      </div>
       <form onSubmit={submit} className="flex flex-col gap-6" noValidate>
         {error && <div role="alert" className={authErr}>{error}</div>}
         <input className={authInput} placeholder="Username" autoComplete="username" autoFocus value={f.username} onChange={on('username')} />
